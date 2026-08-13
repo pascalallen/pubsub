@@ -1,4 +1,4 @@
-module github.com/pascalallen/pubsub
+module github.com/pascalallen/pubsub/v2
 
 go 1.26
 
