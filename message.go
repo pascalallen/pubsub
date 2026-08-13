@@ -2,15 +2,18 @@ package pubsub
 
 import "github.com/oklog/ulid/v2"
 
+// Message is a unit of data published to a Topic.
 type Message struct {
-	Id   ulid.ULID
+	// ID uniquely identifies the message.
+	ID ulid.ULID
+	// Data is the message payload.
 	Data []byte
 }
 
-// CreateMessage creates and returns a pointer instance of Message.
-func CreateMessage(data []byte) *Message {
-	return &Message{
-		Id:   ulid.Make(),
+// NewMessage returns a Message with a fresh ULID wrapping data.
+func NewMessage(data []byte) Message {
+	return Message{
+		ID:   ulid.Make(),
 		Data: data,
 	}
 }

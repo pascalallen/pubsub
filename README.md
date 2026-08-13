@@ -7,11 +7,11 @@
 ![GitHub](https://img.shields.io/github/license/pascalallen/pubsub)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/pascalallen/pubsub)
 
-pubsub is a Go module that offers a concurrent pub/sub service leveraging goroutines and channels.
+pubsub is a small, concurrency-safe, in-memory publish/subscribe module for Go, built on goroutines and channels. A `Topic` fans out every published `Message` to each of its subscribers.
 
 ## Installation
 
-Use the Go CLI tool [go](https://go.dev/dl/) to install hmac.
+Use the Go CLI tool [go](https://go.dev/dl/) to install pubsub.
 
 ```bash
 go get github.com/pascalallen/pubsub
@@ -29,33 +29,43 @@ import (
 
 ...
 
-c := make(chan pubsub.Message)
-t := pubsub.CreateTopic("my-topic", c)
-m := pubsub.CreateMessage([]byte("hello, jupiter!"))
-t.AddMessage(*m)
+t := pubsub.NewTopic("my-topic")
 
-s := pubsub.CreateSubscriber("my-subscription", *t, c)
+s, err := t.Subscribe("my-subscriber")
+if err != nil {
+    // Subscribe returns pubsub.ErrClosed if the topic has been closed.
+}
 
-go t.Publish()
+go func() {
+    t.Publish(pubsub.NewMessage([]byte("hello, jupiter!")))
+    t.Close()
+}()
 
-for m := range s.Channel {
-	fmt.Printf("Message received for subscriber %s: %s\n", s.Name, m)
+for m := range s.C() {
+    fmt.Printf("Message received for subscriber %s: %s\n", s.Name, m.Data)
 }
 
 ...
 ```
 
+### Semantics
+
+- Every subscriber receives every message published after it subscribes; subscribers do not compete for messages.
+- Subscriber channels are buffered (capacity 16). `Publish` blocks while any subscriber's buffer is full, so keep receiving from `Subscriber.C` until you call `Unsubscribe` or `Close`.
+- `Unsubscribe` and `Close` close the affected subscriber channels, so a `for m := range s.C()` loop terminates naturally. Both are idempotent, and `Publish`/`Subscribe` return `pubsub.ErrClosed` after `Close`.
+
 ## Testing
 
-Run tests and create coverage profile:
+Run the test suite with the race detector and coverage:
+
+```bash
+go test -race -cover ./...
+```
+
+Create and view a coverage profile:
 
 ```bash
 go test -covermode=count -coverprofile=coverage.out
-```
-
-View test coverage profile:
-
-```bash
 go tool cover -html=coverage.out
 ```
 
