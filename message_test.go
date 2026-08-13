@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"testing"
 
-	"github.com/pascalallen/pubsub"
+	"github.com/pascalallen/pubsub/v2"
 )
 
 func TestNewMessage(t *testing.T) {

@@ -3,7 +3,7 @@ package pubsub_test
 import (
 	"testing"
 
-	"github.com/pascalallen/pubsub"
+	"github.com/pascalallen/pubsub/v2"
 )
 
 func TestSubscribe(t *testing.T) {

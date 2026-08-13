@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/pascalallen/pubsub"
+	"github.com/pascalallen/pubsub/v2"
 )
 
 func TestNewTopic(t *testing.T) {

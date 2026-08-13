@@ -1,6 +1,6 @@
 # pubsub
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/pascalallen/pubsub.svg)](https://pkg.go.dev/github.com/pascalallen/pubsub)
+[![Go Reference](https://pkg.go.dev/badge/github.com/pascalallen/pubsub/v2.svg)](https://pkg.go.dev/github.com/pascalallen/pubsub/v2)
 ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/pascalallen/pubsub)
 [![Go Report Card](https://goreportcard.com/badge/github.com/pascalallen/pubsub)](https://goreportcard.com/report/github.com/pascalallen/pubsub)
 ![GitHub Workflow Status (with branch)](https://img.shields.io/github/actions/workflow/status/pascalallen/pubsub/go.yml?branch=main)
@@ -14,7 +14,7 @@ pubsub is a small, concurrency-safe, in-memory publish/subscribe module for Go, 
 Use the Go CLI tool [go](https://go.dev/dl/) to install pubsub.
 
 ```bash
-go get github.com/pascalallen/pubsub
+go get github.com/pascalallen/pubsub/v2
 ```
 
 ## Usage
@@ -24,7 +24,7 @@ go get github.com/pascalallen/pubsub
 
 import (
     "fmt"
-    "github.com/pascalallen/pubsub"
+    "github.com/pascalallen/pubsub/v2"
 )
 
 ...
