@@ -1,18 +1,44 @@
-package pubsub
+package pubsub_test
 
 import (
 	"testing"
+
+	"github.com/pascalallen/pubsub"
 )
 
-func TestThatCreateSubscriberReturnsInstanceOfSubscriber(t *testing.T) {
-	c := make(chan Message)
-	to := CreateTopic("my-topic", c)
-	m := CreateMessage([]byte("hello, jupiter!"))
-	to.AddMessage(*m)
+func TestSubscribe(t *testing.T) {
+	t.Parallel()
 
-	s := CreateSubscriber("my-subscription", *to, c)
+	topic := pubsub.NewTopic("test-topic")
 
-	if s == nil {
-		t.Fatal("test failed attempting to CreateSubscriber")
+	s, err := topic.Subscribe("test-subscriber")
+	if err != nil {
+		t.Fatalf("Subscribe returned error: %v", err)
+	}
+
+	if s.Name != "test-subscriber" {
+		t.Errorf("Name = %q, want %q", s.Name, "test-subscriber")
+	}
+	if s.C() == nil {
+		t.Error("C() returned nil channel")
+	}
+}
+
+func TestSubscribeGeneratesDistinctIDs(t *testing.T) {
+	t.Parallel()
+
+	topic := pubsub.NewTopic("test-topic")
+
+	a, err := topic.Subscribe("a")
+	if err != nil {
+		t.Fatalf("Subscribe returned error: %v", err)
+	}
+	b, err := topic.Subscribe("b")
+	if err != nil {
+		t.Fatalf("Subscribe returned error: %v", err)
+	}
+
+	if a.ID == b.ID {
+		t.Errorf("two subscribers share ID %s, want distinct IDs", a.ID)
 	}
 }
